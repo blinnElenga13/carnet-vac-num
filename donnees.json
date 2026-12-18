@@ -1,0 +1,68 @@
+{
+  "source": "Extrait indicatif du calendrier PEV — uniquement pour cet exercice",
+  "vaccins": [
+    {
+      "code": "BCG",
+      "nom": "BCG + polio oral (dose 0)",
+      "ageJours": 0,
+      "dose": 0,
+      "maladies": ["Tuberculose", "Polio"],
+      "ageRecommande": "naissance"
+    },
+    {
+      "code": "PENTA1",
+      "nom": "Pentavalent 1 + polio 1 + pneumocoque 1 + rotavirus 1",
+      "ageJours": 42,
+      "dose": 1,
+      "maladies": ["Maladies évitées par le pentavalent", "Polio", "Pneumocoque", "Rotavirus"],
+      "ageRecommande": "6 semaines (42 j)"
+    },
+    {
+      "code": "PENTA2",
+      "nom": "Pentavalent 2 + polio 2 + pneumocoque 2 + rotavirus 2",
+      "ageJours": 70,
+      "dose": 2,
+      "maladies": ["Maladies évitées par le pentavalent", "Polio", "Pneumocoque", "Rotavirus"],
+      "ageRecommande": "10 semaines (70 j)"
+    },
+    {
+      "code": "PENTA3",
+      "nom": "Pentavalent 3 + polio 3 + pneumocoque 3",
+      "ageJours": 98,
+      "dose": 3,
+      "maladies": ["Maladies évitées par le pentavalent", "Polio", "Pneumocoque"],
+      "ageRecommande": "14 semaines (98 j)"
+    },
+    {
+      "code": "RR-FJ",
+      "nom": "Rougeole-rubéole + fièvre jaune",
+      "mois": 9,
+      "dose": 1,
+      "maladies": ["Rougeole", "Rubéole", "Fièvre jaune"],
+      "ageRecommande": "9 mois"
+    }
+  ],
+  "casTest": {
+    "enfant": {
+      "id": "cas-impose",
+      "nom": "TEST",
+      "prenom": "Enfant",
+      "sexe": "F",
+      "dateNaissance": "2026-10-01",
+      "parent": "Parent test",
+      "telephone": "06 000 0000",
+      "quartier": "Quartier test"
+    },
+    "dateDuJour": "2026-12-14",
+    "codes": ["PENTA1", "PENTA2", "PENTA3", "RR-FJ"],
+    "administrations": [
+      {
+        "enfantId": "cas-impose",
+        "codeVaccin": "PENTA1",
+        "date": "2026-11-12",
+        "lot": "LOT-TEST",
+        "agent": "Agent test"
+      }
+    ]
+  }
+}

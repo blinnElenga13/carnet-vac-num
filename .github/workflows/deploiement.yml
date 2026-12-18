@@ -1,0 +1,27 @@
+name: Tests et publication sur GitHub Pages
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test # aucun déploiement si un test échoue
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: mkdir site && cp -r index.html hors-ligne.html manifest.json donnees.json sw.js css js icons site/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploiement
+        uses: actions/deploy-pages@v4

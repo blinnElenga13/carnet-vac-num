@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>GREENCARD</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GREENCARD">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="shortcut icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" type="image/png" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <section id="ecran-pin" class="ecran-pin" aria-labelledby="pin-titre">
+    <div class="carte-pin">
+      <div class="logo" aria-hidden="true">+</div>
+      <p class="sur-titre">GREENCARD</p>
+      <h1 id="pin-titre">Verrouillage sécurisé</h1>
+      <p id="pin-description">Les données de santé sont sensibles. Créez un code PIN de 4 chiffres pour protéger l’application.</p>
+      <form id="form-pin">
+        <label for="pin">Code PIN</label>
+        <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required disabled>
+        <div id="groupe-confirmation">
+          <label for="pin-confirmation">Confirmer le code PIN</label>
+          <input id="pin-confirmation" name="pinConfirmation" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" disabled>
+        </div>
+        <p id="erreur-pin" class="erreur" role="alert"></p>
+        <button id="bouton-pin" type="submit" disabled>Créer le PIN</button>
+      </form>
+      <p class="note">Le PIN est vérifié localement et n’est pas stocké en clair.</p>
+      <button id="theme-pin" class="secondaire bouton-icone" type="button" aria-pressed="false">
+        <svg class="icone-bouton icone-lampe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20h14M12 20v-6M8 14h8l-2-8h-4l-2 8ZM12 6V3M9 3h6"></path></svg>
+        <span class="libelle-theme">Mode sombre</span>
+      </button>
+    </div>
+  </section>
+
+  <div id="application" hidden>
+    <header class="barre">
+      <button id="menu-hamburger" class="menu-hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale">
+        <svg class="icone-bouton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <div class="titre-application">
+        <h1>GREENCARD</h1>
+      </div>
+      <div class="actions-header">
+        <button id="theme" class="secondaire bouton-icone" type="button" aria-pressed="false">
+          <svg class="icone-bouton icone-lampe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20h14M12 20v-6M8 14h8l-2-8h-4l-2 8ZM12 6V3M9 3h6"></path></svg>
+          <span class="libelle-theme">Mode sombre</span>
+        </button>
+        <button id="notifications" class="secondaire bouton-icone" type="button" aria-label="Ouvrir les notifications">
+          <svg class="icone-bouton icone-cloche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"></path></svg>
+          <span class="texte-bouton">Notifications</span>
+          <span id="notification-compteur" class="notification-compteur" hidden>0</span>
+        </button>
+        <span id="etat-reseau" class="pastille">En ligne</span>
+        <button id="installer" class="secondaire" type="button" hidden>Installer</button>
+        <button id="verrouiller" class="secondaire bouton-icone bouton-cadenas" type="button" aria-label="Verrouiller" title="Verrouiller">
+          <svg class="icone-bouton icone-cadenas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path></svg>
+          <span class="texte-verrouiller">Verrouiller</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="menu-overlay" class="menu-overlay" hidden></div>
+    <nav id="navigation-principale" class="onglets" aria-label="Navigation principale">
+      <div class="menu-tete"><strong>Menu</strong><button id="fermer-menu" class="secondaire" type="button">Fermer</button></div>
+      <button id="theme-menu" class="secondaire menu-theme bouton-icone" type="button" aria-pressed="false">
+        <svg class="icone-bouton icone-lampe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20h14M12 20v-6M8 14h8l-2-8h-4l-2 8ZM12 6V3M9 3h6"></path></svg>
+        <span class="libelle-theme">Mode sombre</span>
+      </button>
+      <a href="#/tableau" data-vue="tableau">Tableau</a>
+      <a href="#/enfants" data-vue="enfants">Enfants</a>
+      <a href="#/jour" data-vue="jour">Liste du jour</a>
+      <a href="#/stats" data-vue="stats">Statistiques</a>
+      <a href="#/calendrier" data-vue="calendrier">Calendrier</a>
+    </nav>
+
+    <main id="contenu">
+      <section id="vue-tableau">
+        <div class="titre-section">
+          <div><p class="sur-titre">Vue d’ensemble</p><h2>Suivi des vaccinations</h2></div>
+          <label for="date-reference">Date de référence</label>
+          <input id="date-reference" type="date">
+        </div>
+        <div class="grille-stats">
+          <article class="stat"><span>Enfants</span><strong id="total-enfants">0</strong></article>
+          <article class="stat"><span>Attendus aujourd’hui</span><strong id="total-attendus">0</strong></article>
+          <article class="stat alerte"><span>En retard</span><strong id="total-retards">0</strong></article>
+          <article class="stat"><span>Doses ce mois</span><strong id="total-doses">0</strong></article>
+        </div>
+        <div class="grille-2">
+          <section class="carte">
+            <h3>Actions rapides</h3>
+            <p>Enregistrez un enfant pour générer automatiquement tout son calendrier.</p>
+            <div class="actions-vertical">
+              <button id="nouvel-enfant" type="button">Enregistrer un enfant</button>
+              <button id="nouvelle-vaccination" class="secondaire" type="button">Saisir une vaccination</button>
+            </div>
+          </section>
+          <section class="carte cas-test">
+            <h3>Cas de test imposé</h3>
+            <p>Vérifiez les dates, le statut « fait » et le retard de 4 jours du 14/12/2026.</p>
+            <button id="afficher-cas-test" class="secondaire" type="button">Afficher le résultat</button>
+            <pre id="cas-test-resultat" aria-live="polite"></pre>
+          </section>
+        </div>
+        <section class="carte">
+          <div class="titre-section"><h3>Enfants récents</h3><a href="#/enfants">Voir tous</a></div>
+          <div id="recent-enfants" class="liste-cartes"></div>
+        </section>
+      </section>
+
+      <section id="vue-enfants" hidden>
+        <div class="titre-section"><div><p class="sur-titre">Registre</p><h2>Enfants</h2></div><button id="ajouter-enfant" type="button">Ajouter un enfant</button></div>
+        <label class="champ-recherche" for="recherche">Rechercher par nom, parent ou quartier</label>
+        <input id="recherche" type="search" placeholder="Ex. Amina, Parent Diallo, Mbou...">
+        <p id="nombre-enfants" class="note"></p>
+        <div id="liste-enfants" class="liste-cartes"></div>
+      </section>
+
+      <section id="vue-jour" hidden>
+        <div class="titre-section"><div><p class="sur-titre">Suivi quotidien</p><h2>Liste du jour</h2></div><p id="date-jour" class="date-affichee"></p></div>
+        <div class="grille-2">
+          <section class="carte"><h3>Attendus aujourd’hui</h3><div id="attendus-jour" class="liste-cartes"></div></section>
+          <section class="carte"><h3>Enfants en retard</h3><div id="retards-jour" class="liste-cartes"></div></section>
+        </div>
+      </section>
+
+      <section id="vue-stats" hidden>
+        <div class="titre-section"><div><p class="sur-titre">Couverture PEV</p><h2>Statistiques mensuelles</h2></div><label for="mois-stats">Mois</label><input id="mois-stats" type="month"></div>
+        <div class="grille-stats">
+          <article class="stat"><span>Doses administrées</span><strong id="stats-doses">0</strong></article>
+          <article class="stat"><span>Enfants vaccinés</span><strong id="stats-enfants">0</strong></article>
+          <article class="stat"><span>Couverture générale</span><strong id="stats-couverture">0 %</strong></article>
+        </div>
+        <div class="table-responsive">
+          <table><thead><tr><th>Vaccin</th><th>Doses</th><th>Enfants</th><th>Couverture</th></tr></thead><tbody id="stats-vaccins"></tbody></table>
+        </div>
+        <p class="note">Couverture d’un vaccin = enfants ayant reçu au moins une dose de ce vaccin dans le mois ÷ enfants enregistrés. La couverture générale utilise tout vaccin administré dans le mois.</p>
+      </section>
+
+      <section id="vue-calendrier" hidden>
+        <div class="titre-section"><div><p class="sur-titre">Données modifiables</p><h2>Calendrier des vaccins</h2></div><button id="importer-calendrier" class="secondaire" type="button">Importer un JSON</button><input id="fichier-calendrier" type="file" accept=".json,application/json" hidden></div>
+        <p class="note">L’extrait fourni sert uniquement à l’exercice. Pour un usage réel, importez le calendrier officiel fourni par les autorités sanitaires. Les rendez-vous déjà générés ne sont pas modifiés automatiquement.</p>
+        <div class="table-responsive">
+          <table><thead><tr><th>Code</th><th>Vaccin</th><th>Âge recommandé</th><th>Dose</th><th>Maladies visées</th></tr></thead><tbody id="liste-vaccins"></tbody></table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog-notifications">
+    <h2>Notifications</h2>
+    <p class="note">Alertes locales pour les rendez-vous du jour et les retards. Aucune notification push n’est nécessaire.</p>
+    <p id="notification-etat" class="note" role="status"></p>
+    <div class="actions">
+      <button id="activer-notifications" class="secondaire" type="button">Activer les notifications du navigateur</button>
+      <button type="button" data-fermer="dialog-notifications">Fermer</button>
+    </div>
+    <div id="liste-notifications" class="liste-cartes"></div>
+  </dialog>
+
+  <dialog id="dialog-enfant">
+    <h2 id="titre-dialog-enfant">Enregistrer un enfant</h2>
+    <p id="note-dialog-enfant" class="note">Les rendez-vous seront générés à partir de la date de naissance et du calendrier importé.</p>
+    <form id="form-enfant">
+      <div class="grille-form">
+        <label>Nom <input name="nom" required autocomplete="family-name"></label>
+        <label>Prénom <input name="prenom" required autocomplete="given-name"></label>
+        <label>Sexe <select name="sexe" required><option value="">Choisir</option><option value="F">Féminin</option><option value="M">Masculin</option></select></label>
+        <label>Date de naissance <input name="dateNaissance" type="date" required></label>
+        <label>Nom du parent <input name="parent" required></label>
+        <label>Téléphone du parent <input name="telephone" type="tel" required placeholder="06 123 4567"></label>
+        <label>Quartier <input name="quartier" required></label>
+        <label>Nom de l’agent <input name="agent" autocomplete="name" placeholder="Nom de l’agent (facultatif)"></label>
+      </div>
+      <p id="erreur-enfant" class="erreur" role="alert"></p>
+      <div class="actions"><button type="button" data-fermer="dialog-enfant" class="secondaire">Annuler</button><button id="enregistrer-enfant" type="submit">Enregistrer et générer les rendez-vous</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-vaccination">
+    <h2>Saisir une vaccination</h2>
+    <p class="note">Le rendez-vous correspondant passera automatiquement au statut « fait ».</p>
+    <p class="note">Les doses déjà administrées à l’enfant sélectionné sont grisées et ne peuvent pas être choisies à nouveau.</p>
+    <form id="form-vaccination">
+      <label>Enfant <select id="vaccination-enfant" name="enfantId" required></select></label>
+      <label>Vaccin <select id="vaccination-vaccin" name="codeVaccin" required></select></label>
+      <div class="grille-form">
+        <label>Date <input name="date" type="date" required></label>
+        <label>Numéro de lot <input name="lot" required></label>
+        <label>Agent <input name="agent" placeholder="Nom de l’agent (facultatif)"></label>
+      </div>
+      <p id="erreur-vaccination" class="erreur" role="alert"></p>
+      <div class="actions"><button type="button" data-fermer="dialog-vaccination">Annuler</button><button type="submit">Enregistrer la vaccination</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-fiche">
+    <h2 id="fiche-titre"></h2>
+    <p id="fiche-infos"></p>
+    <p id="fiche-agent" class="fiche-agent"></p>
+    <div id="fiche-contenu"></div>
+    <div class="actions actions-fiche">
+      <button id="fiche-vacciner" type="button">Saisir une vaccination</button>
+      <button id="fiche-modifier" type="button" class="bouton-modifier">Modifier</button>
+      <button id="fiche-supprimer" type="button" class="bouton-danger">Supprimer</button>
+      <button id="fermer-fiche" type="button" data-fermer="dialog-fiche" class="secondaire">Fermer</button>
+    </div>
+  </dialog>
+
+  <dialog id="dialog-agent">
+    <h2>Modifier l’agent</h2>
+    <p id="agent-contexte" class="note"></p>
+    <form id="form-agent">
+      <input type="hidden" name="id">
+      <label>Nom de l’agent <input name="agent" autocomplete="name" placeholder="Nom de l’agent (facultatif)"></label>
+      <p id="erreur-agent" class="erreur" role="alert"></p>
+      <div class="actions"><button id="annuler-agent" type="button" class="secondaire">Annuler</button><button type="submit" class="bouton-modifier">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-suppression">
+    <h2>Supprimer cette fiche enfant ?</h2>
+    <p id="suppression-texte" class="note"></p>
+    <p class="note">Les rendez-vous et les vaccinations associés seront également supprimés. Cette action est définitive.</p>
+    <p id="erreur-suppression" class="erreur" role="alert"></p>
+    <div class="actions"><button id="annuler-suppression" type="button" class="secondaire">Annuler</button><button id="confirmer-suppression" type="button" class="bouton-danger">Supprimer définitivement</button></div>
+  </dialog>
+
+  <div id="message-global" class="message-global" role="status" aria-live="polite"></div>
+</body>
+</html>
